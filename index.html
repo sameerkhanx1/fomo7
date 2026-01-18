@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOMO RETURN</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- LOGIN / SIGNUP -->
+<div id="authPage">
+  <h1>FOMO RETURN</h1>
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button class="btn btn-red" onclick="signup()">Sign Up</button>
+  <button class="btn btn-light-red" onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+<header>
+  <h2>FOMO RETURN</h2>
+  <div>
+    <span class="balance">Balance: <span id="balance">0</span> PKR</span>
+    <button class="btn btn-red" onclick="openWithdraw()">Withdraw</button>
+    <button class="btn btn-light-red" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="container">
+  <h3>Investment Plans</h3>
+  <div class="plans">
+    <div class="plan">
+      <h3>Basic</h3>
+      <p>Deposit: 500 PKR</p>
+      <p>Daily: 120 PKR</p>
+      <button class="btn btn-red" onclick="deposit(500)">Choose</button>
+    </div>
+    <div class="plan">
+      <h3>Standard</h3>
+      <p>Deposit: 850 PKR</p>
+      <p>Daily: 250 PKR</p>
+      <button class="btn btn-red" onclick="deposit(850)">Choose</button>
+    </div>
+    <div class="plan">
+      <h3>Advanced</h3>
+      <p>Deposit: 1000 PKR</p>
+      <p>Daily: 640 PKR</p>
+      <button class="btn btn-red" onclick="deposit(1000)">Choose</button>
+    </div>
+    <div class="plan">
+      <h3>Premium</h3>
+      <p>Deposit: 2000 PKR</p>
+      <p>Daily: 950 PKR</p>
+      <button class="btn btn-red" onclick="deposit(2000)">Choose</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- WITHDRAW MODAL -->
+<div class="modal" id="withdrawModal">
+  <div class="modal-box">
+    <h3>Withdraw</h3>
+    <p id="note" style="color:red"></p>
+    <input type="number" id="withdrawAmount" placeholder="Enter Amount">
+    <select id="withdrawOption">
+      <option>Easypaisa</option>
+      <option>JazzCash</option>
+    </select>
+    <button class="btn btn-red" onclick="submitWithdraw()">Submit</button>
+    <br><br>
+    <button class="btn" onclick="closeWithdraw()">Close</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
